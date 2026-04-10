@@ -163,9 +163,9 @@ Desde ese momento el bot responde automáticamente a cualquier mensaje que llegu
 
 Cada mensaje procesado se muestra en tiempo real:
 ```
-📩 Mensaje: "¿a qué hora abren?" → Intención: horario
-📩 Mensaje: "cuánto cuesta"      → Intención: producto
-📩 Mensaje: "hola"               → Intención: desconocido
+Mensaje: "¿a qué hora abren?" → Intención: horario
+Mensaje: "cuánto cuesta"      → Intención: producto
+Mensaje: "hola"               → Intención: desconocido
 ```
 
 ---
