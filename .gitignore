@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Sesión de WhatsApp (se regenera escaneando el QR)
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Chrome descargado por Puppeteer (pesa ~150MB)
+.cache/
+
+# Variables de entorno
+.env
+.env.local
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
