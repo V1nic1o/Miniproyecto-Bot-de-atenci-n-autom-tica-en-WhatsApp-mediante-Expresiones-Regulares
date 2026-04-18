@@ -1,7 +1,7 @@
 // Textos de respuesta para la intención: ubicación
 
 const respuestasUbicacion = {
-  principal: `📍 *Nuestras sucursales:*
+  principal: `*Nuestras sucursales:*
 
   • Sucursal Centro: Av. Principal 123
   • Sucursal Norte: Calle Norte 456
