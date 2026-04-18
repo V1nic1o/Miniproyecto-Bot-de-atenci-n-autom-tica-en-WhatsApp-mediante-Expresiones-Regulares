@@ -8,7 +8,6 @@ const patronesSaludo = [
   /^qu[eé]\s+tal/i,
   /^hey/i,
   /^inicio/i,
-  /^men[uú]/i,
   /^ayuda/i,
   /^start/i,
 ];

@@ -11,7 +11,7 @@ const respuestasQueja     = require('../respuestas/respuestasQueja');
 
 // Respuesta cuando no se reconoce ninguna intención
 const RESPUESTA_DESCONOCIDA =
-  '🤖 No entendí tu mensaje. Escribe *hola* para ver todas las opciones disponibles.';
+  'No entendí tu mensaje. Escribe *hola* para ver todas las opciones disponibles.';
 
 /**
  * Devuelve el texto de respuesta correspondiente a la intención dada.
