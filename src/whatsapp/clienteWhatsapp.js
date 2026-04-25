@@ -1,25 +1,40 @@
 // Módulo que configura y gestiona la conexión con WhatsApp
 
-const path = require('path');
+const fs = require('fs');
+const puppeteer = require('puppeteer');
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 
 const { detectarIntencion } = require('../servicios/servicioDeteccion');
 const { obtenerRespuesta }  = require('../servicios/servicioRespuesta');
 
-// Ruta al Chrome descargado dentro del proyecto
-const rutaChrome = path.join(
-  __dirname, '..', '..', '.cache', 'puppeteer', 'chrome',
-  'mac_arm-146.0.7680.153', 'chrome-mac-arm64',
-  'Google Chrome for Testing.app', 'Contents', 'MacOS',
-  'Google Chrome for Testing'
-);
+// Misma ruta que usa `puppeteer browsers install` (respeta .puppeteerrc.cjs)
+function resolverExecutablePathChrome() {
+  let ruta;
+  try {
+    ruta = puppeteer.executablePath();
+  } catch (err) {
+    console.error('No se pudo resolver la ruta de Chrome para Puppeteer:', err.message);
+    process.exit(1);
+  }
+  if (!fs.existsSync(ruta)) {
+    console.error(
+      'Chrome para Puppeteer no está instalado (o la caché no coincide).\n' +
+        'Desde la raíz del proyecto ejecuta:\n' +
+        '  PUPPETEER_CACHE_DIR=$(pwd)/.cache/puppeteer npx puppeteer browsers install chrome\n' +
+        '\nRuta esperada por Puppeteer:\n' +
+        ruta
+    );
+    process.exit(1);
+  }
+  return ruta;
+}
 
 // LocalAuth guarda la sesión para no escanear el QR cada vez
 const cliente = new Client({
   authStrategy: new LocalAuth(),
   puppeteer: {
-    executablePath: rutaChrome,
+    executablePath: resolverExecutablePathChrome(),
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   },
   authTimeoutMs: 60000, // 60 segundos para autenticarse
@@ -29,6 +44,11 @@ const cliente = new Client({
 cliente.on('qr', (qr) => {
   console.log('\n📱 Escanea este código QR con WhatsApp:\n');
   qrcode.generate(qr, { small: true });
+});
+
+// Progreso al cargar WhatsApp Web (evita la sensación de “congelado”)
+cliente.on('loading_screen', (porcentaje) => {
+  console.log(`Cargando WhatsApp Web… ${porcentaje}%`);
 });
 
 // Confirma cuando la sesión está activa
